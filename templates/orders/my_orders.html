@@ -1,0 +1,87 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | KisaanSay</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">KisaanSay</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'cart_detail' %}">Cart</a>
+        <a href="{% url 'my_orders' %}">My Orders</a>
+    </nav>
+</header>
+
+<div class="my-orders-container">
+
+    <h1>My Orders</h1>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-header">
+                <h2>Order #{{ order.id }}</h2>
+                <span>{{ order.status }}</span>
+            </div>
+
+            <p><strong>Date:</strong> {{ order.created_at|date:"d M Y, h:i A" }}</p>
+
+            <p><strong>Customer:</strong> {{ order.full_name }}</p>
+
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+
+            <p><strong>Address:</strong> {{ order.address }}</p>
+
+            <h3>Order Items</h3>
+
+            {% for item in order.items.all %}
+                <div class="order-product">
+                    <p>{{ item.product_name }}</p>
+                    <p>₹{{ item.price }} × {{ item.quantity }}</p>
+                </div>
+            {% endfor %}
+
+            <div class="order-footer">
+                <p><strong>Payment:</strong>
+                    {{ order.get_payment_method_display }}
+                </p>
+
+                <p><strong>Payment Status:</strong>
+                    {{ order.payment_status }}
+                </p>
+
+                <h3>Total: ₹{{ order.total_amount }}</h3>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="no-orders">
+            <h2>No Orders Yet!</h2>
+            <p>You have not placed any orders.</p>
+            <a href="/">Start Shopping</a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    <p>© 2026 KisaanSay. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

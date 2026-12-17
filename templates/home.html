@@ -1,0 +1,260 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KisaanSay | Organic Grocery</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">🌱 KisaanSay</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-buttons">
+
+            {% if user.is_authenticated %}
+
+                <span>Welcome, {{ user.username }}</span>
+
+                <a href="{% url 'my_orders' %}">
+                    My Orders
+                </a>
+
+                <a href="{% url 'cart_detail' %}">
+                    🛒 My Cart
+                </a>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+
+                <a href="{% url 'register' %}">Register</a>
+
+                <a href="{% url 'cart_detail' %}">🛒 Cart</a>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+
+    <!-- Django Messages -->
+    {% if messages %}
+        <div class="messages-container">
+
+            {% for message in messages %}
+
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+    {% endif %}
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Fresh & Organic<br>
+                Groceries Delivered
+            </h1>
+
+            <p>
+                Eat Fresh, Live Healthy.
+                Get farm-fresh organic products delivered to your home.
+            </p>
+
+            <a href="#products" class="shop-btn">
+                Shop Now
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Categories Section -->
+    <section class="section" id="categories">
+
+        <h2>Shop By Category</h2>
+
+        <p class="subtitle">
+            Explore our fresh organic collections
+        </p>
+
+        <div class="category-grid">
+
+            {% for category in categories %}
+
+                <div class="category-card">
+
+                    <h3>{{ category.name }}</h3>
+
+                    <p>{{ category.description }}</p>
+
+                </div>
+
+            {% empty %}
+
+                <p>No categories available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Products Section -->
+    <section class="section products-section" id="products">
+
+        <h2>Our Fresh Products</h2>
+
+        <p class="subtitle">
+            Freshness you can trust
+        </p>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <div class="product-card">
+
+                    <!-- Product Image -->
+                    {% if product.image %}
+
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            class="product-photo"
+                        >
+
+                    {% else %}
+
+                        <div class="product-image">
+                            🥬
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Product Information -->
+                    <h3>
+                        <a href="{% url 'product_detail' product.id %}">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+
+                    <p>{{ product.description }}</p>
+
+                    <h4>₹{{ product.price }}</h4>
+
+                    <p>Stock: {{ product.stock }}</p>
+
+
+                    <!-- Product Availability -->
+                    {% if product.stock > 0 %}
+
+                        <p class="available">
+                            In Stock
+                        </p>
+
+                        {% if user.is_authenticated %}
+
+                            <form method="POST"
+                                  action="{% url 'add_to_cart' product.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit">
+                                    Add to Cart
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <a href="{% url 'login' %}">
+                                Login to Add to Cart
+                            </a>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <p class="out-of-stock">
+                            Out of Stock
+                        </p>
+
+                        <button type="button" disabled>
+                            Unavailable
+                        </button>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p>No products available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About KisaanSay</h2>
+
+        <p>
+            KisaanSay connects customers with fresh grocery products.
+            Our goal is to make healthy and quality food easily accessible.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer id="contact">
+
+        <h2>🌱 KisaanSay</h2>
+
+        <p>Fresh Food, Healthy Life.</p>
+
+        <p>© 2026 KisaanSay. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

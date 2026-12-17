@@ -1,0 +1,198 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart | KisaanSay</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">🌱 KisaanSay</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#categories">Categories</a>
+            <a href="/#products">Products</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="{% url 'cart_detail' %}">🛒 My Cart</a>
+        </div>
+
+    </header>
+
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p class="{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- Cart Section -->
+    <section class="cart-container">
+
+        <h1>🛒 My Shopping Cart</h1>
+
+        {% if cart_items %}
+
+            <div class="cart-items">
+
+                {% for item in cart_items %}
+
+                    <div class="cart-item">
+
+                        <div class="cart-product-image">
+
+                            {% if item.product.image %}
+
+                                <img
+                                    src="{{ item.product.image.url }}"
+                                    alt="{{ item.product.name }}"
+                                >
+
+                            {% else %}
+
+                                <div class="product-image">🥬</div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="cart-product-info">
+
+                            <h2>{{ item.product.name }}</h2>
+
+                            <p>
+                                Price: ₹{{ item.product.price }}
+                            </p>
+
+
+                            <!-- Quantity Controls -->
+                            <div class="quantity-controls">
+
+                                <form method="POST"
+                                      action="{% url 'update_cart' item.id %}">
+
+                                    {% csrf_token %}
+
+                                    <input type="hidden"
+                                           name="action"
+                                           value="decrease">
+
+                                    <button type="submit">−</button>
+
+                                </form>
+
+
+                                <span>{{ item.quantity }}</span>
+
+
+                                <form method="POST"
+                                      action="{% url 'update_cart' item.id %}">
+
+                                    {% csrf_token %}
+
+                                    <input type="hidden"
+                                           name="action"
+                                           value="increase">
+
+                                    <button type="submit">+</button>
+
+                                </form>
+
+                            </div>
+
+
+                            <h3>
+                                Subtotal: ₹{{ item.total_price }}
+                            </h3>
+
+
+                            <!-- Remove Product -->
+                            <form method="POST"
+                                  action="{% url 'remove_from_cart' item.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="remove-button">
+                                    Remove Product
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Cart Total -->
+            <div class="cart-total">
+
+                <h2>
+                    Grand Total: ₹{{ total_amount }}
+                </h2>
+
+                <a href="{% url 'checkout' %}" class="continue-shopping">
+                    Proceed to Checkout
+                </a>
+
+                <a href="/" class="continue-shopping">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-cart">
+
+                <h2>Your Cart is Empty! 🛒</h2>
+
+                <p>
+                    You have not added any products to your cart yet.
+                </p>
+
+                <a href="/">
+                    Start Shopping
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>🌱 KisaanSay</h2>
+
+        <p>Fresh Food, Healthy Life.</p>
+
+        <p>© 2026 KisaanSay. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

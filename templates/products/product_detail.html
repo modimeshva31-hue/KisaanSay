@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} | KisaanSay</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">🌱 KisaanSay</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#categories">Categories</a>
+            <a href="/#products">Products</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="/cart/">🛒 Cart</a>
+
+            {% if user.is_authenticated %}
+                <span>Welcome, {{ user.username }}</span>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+
+    </header>
+
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p class="{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- Product Details -->
+    <section class="product-detail-container">
+
+        <div class="detail-image">
+
+            {% if product.image %}
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.name }}"
+                >
+            {% else %}
+                <div class="product-image">🥬</div>
+            {% endif %}
+
+        </div>
+
+
+        <div class="detail-info">
+
+            <h1>{{ product.name }}</h1>
+
+            <p>{{ product.description }}</p>
+
+            <h2>₹{{ product.price }}</h2>
+
+            <p>
+                Available Stock: {{ product.stock }}
+            </p>
+
+            {% if product.stock > 0 %}
+
+                <p class="available">In Stock</p>
+
+                {% if user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'add_to_cart' product.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit">
+                            🛒 Add to Cart
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p>Please login to add products to your cart.</p>
+
+                    <a href="{% url 'login' %}">
+                        Login Now
+                    </a>
+
+                {% endif %}
+
+            {% else %}
+
+                <p class="out-of-stock">Out of Stock</p>
+
+            {% endif %}
+
+            <br><br>
+
+            <a href="/">← Back to Home</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>🌱 KisaanSay</h2>
+
+        <p>Fresh Food, Healthy Life.</p>
+
+        <p>© 2026 KisaanSay. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

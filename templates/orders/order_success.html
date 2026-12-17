@@ -1,0 +1,68 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful | KisaanSay</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">KisaanSay</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'cart_detail' %}">Cart</a>
+    </nav>
+</header>
+
+<div class="success-container">
+
+    <div class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p>Thank you for shopping with KisaanSay.</p>
+
+        <div class="order-details">
+
+            <h2>Order Details</h2>
+
+            <p><strong>Order ID:</strong> #{{ order.id }}</p>
+
+            <p><strong>Customer:</strong> {{ order.full_name }}</p>
+
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+
+            <p><strong>Total Amount:</strong>
+                ₹{{ order.total_amount }}
+            </p>
+
+            <p><strong>Payment Method:</strong>
+                {{ order.get_payment_method_display }}
+            </p>
+
+            <p><strong>Order Status:</strong>
+                {{ order.status }}
+            </p>
+
+        </div>
+
+        <a href="/" class="success-home-button">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 KisaanSay. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
