@@ -1,0 +1,71 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}KisaanSay - Organic Grocery{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="logo">
+            🌱 KisaanSay
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'home' %}#categories">Categories</a>
+            <a href="{% url 'home' %}#products">Products</a>
+            <a href="{% url 'home' %}#about">About</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'cart_detail' %}">My Cart</a>
+                <a href="{% url 'my_orders' %}">My Orders</a>
+                <span>Hi, {{ user.username }}</span>
+
+                <form method="POST"
+                      action="{% url 'logout' %}"
+                      style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- Messages -->
+    <main>
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 KisaanSay. All Rights Reserved.</p>
+        <p>Fresh Products | Healthy Living 🌿</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
